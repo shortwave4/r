@@ -1,0 +1,333 @@
+
+{
+  "entities": {
+    "User": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "User",
+      "type": "object",
+      "description": "Represents a user of the ShortWave application.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the User entity."
+        },
+        "email": {
+          "type": "string",
+          "description": "User's email address.",
+          "format": "email"
+        },
+        "googleId": {
+          "type": "string",
+          "description": "User's Google ID (if they signed up with Google)."
+        },
+        "anonymous": {
+          "type": "boolean",
+          "description": "Indicates whether the user is an anonymous user."
+        },
+        "createdAt": {
+          "type": "string",
+          "description": "Timestamp indicating when the user account was created.",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id"
+      ]
+    },
+    "Video": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Video",
+      "type": "object",
+      "description": "Represents a short video uploaded to the ShortWave application.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the Video entity."
+        },
+        "userId": {
+          "type": "string",
+          "description": "Reference to the User who uploaded the video. (Relationship: User 1:N Video)"
+        },
+        "username": {
+            "type": "string",
+            "description": "Denormalized username of the video uploader."
+        },
+        "userAvatarUrl": {
+            "type": "string",
+            "description": "Denormalized avatar URL of the video uploader."
+        },
+        "title": {
+          "type": "string",
+          "description": "Title of the video."
+        },
+        "description": {
+          "type": "string",
+          "description": "Description of the video."
+        },
+        "videoUrl": {
+          "type": "string",
+          "description": "URL of the video stored on Cloudinary.",
+          "format": "uri"
+        },
+        "thumbnailUrl": {
+          "type": "string",
+          "description": "URL of the video thumbnail.",
+          "format": "uri"
+        },
+        "uploadDate": {
+          "type": "string",
+          "description": "Date and time when the video was uploaded.",
+          "format": "date-time"
+        },
+        "likes": {
+          "type": "number",
+          "description": "Number of likes the video has received."
+        },
+        "shares": {
+          "type": "number",
+          "description": "Number of times the video has been shared."
+        },
+        "views": {
+          "type": "number",
+          "description": "Number of times the video has been viewed."
+        }
+      },
+      "required": [
+        "id",
+        "userId",
+        "username",
+        "userAvatarUrl",
+        "videoUrl",
+        "uploadDate"
+      ]
+    },
+    "Comment": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Comment",
+      "type": "object",
+      "description": "Represents a comment on a video.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the Comment entity."
+        },
+        "videoId": {
+          "type": "string",
+          "description": "Reference to the Video that the comment belongs to. (Relationship: Video 1:N Comment)"
+        },
+        "userId": {
+          "type": "string",
+          "description": "Reference to the User who wrote the comment. (Relationship: User 1:N Comment)"
+        },
+        "username": {
+            "type": "string",
+            "description": "Denormalized username of the commenter."
+        },
+        "userAvatarUrl": {
+            "type": "string",
+            "description": "Denormalized avatar URL of the commenter."
+        },
+        "commentText": {
+          "type": "string",
+          "description": "The text content of the comment."
+        },
+        "commentDate": {
+          "type": "string",
+          "description": "Date and time when the comment was posted.",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "videoId",
+        "userId",
+        "username",
+        "userAvatarUrl",
+        "commentText",
+        "commentDate"
+      ]
+    },
+    "SavedVideo": {
+      "title": "Saved Video",
+      "type": "object",
+      "description": "Represents a video saved by a user, containing a reference to the original video.",
+      "properties": {
+        "videoId": {
+          "type": "string",
+          "description": "The ID of the video that was saved, acting as a foreign key to the 'videos' collection."
+        },
+        "saveDate": {
+          "type": "string",
+          "format": "date-time",
+          "description": "The timestamp when the video was saved by the user."
+        }
+      },
+      "required": ["videoId", "saveDate"]
+    },
+    "Like": {
+      "title": "Like",
+      "type": "object",
+      "description": "Represents a user's like on a video.",
+      "properties": {
+        "videoId": {
+          "type": "string",
+          "description": "The ID of the video that was liked."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "The timestamp when the like occurred."
+        }
+      },
+      "required": ["videoId", "createdAt"]
+    },
+    "Follow": {
+      "title": "Follow",
+      "type": "object",
+      "description": "Represents a follow relationship between two users.",
+      "properties": {
+        "followedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "The timestamp when the follow action occurred."
+        }
+      },
+      "required": ["followedAt"]
+    },
+    "FcmToken": {
+      "title": "FCM Token",
+      "type": "object",
+      "description": "Represents a Firebase Cloud Messaging (FCM) token for a user's device.",
+      "properties": {
+        "token": {
+          "type": "string",
+          "description": "The FCM registration token."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "The timestamp when the token was created."
+        }
+      },
+      "required": ["token", "createdAt"]
+    }
+  },
+  "auth": {
+    "providers": [
+      "password",
+      "anonymous",
+      "google.com"
+    ]
+  },
+  "firestore": {
+    "structure": [
+      {
+        "path": "/users/{userId}",
+        "definition": {
+          "entityName": "User",
+          "schema": {
+            "$ref": "#/backend/entities/User"
+          },
+          "description": "Stores user profile information. The 'userId' parameter identifies the user.",
+          "params": [
+            {
+              "name": "userId",
+              "description": "The unique identifier for the user."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/videos/{videoId}",
+        "definition": {
+          "entityName": "Video",
+          "schema": {
+            "$ref": "#/backend/entities/Video"
+          },
+          "description": "Stores video metadata. Includes 'userId' to identify the video's owner for authorization independence.",
+          "params": [
+            {
+              "name": "videoId",
+              "description": "The unique identifier for the video."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/videos/{videoId}/comments/{commentId}",
+        "definition": {
+          "entityName": "Comment",
+          "schema": {
+            "$ref": "#/backend/entities/Comment"
+          },
+          "description": "Stores comments associated with a specific video. Includes 'userId' to identify the comment's owner for authorization independence.",
+          "params": [
+            {
+              "name": "videoId",
+              "description": "The unique identifier for the video."
+            },
+            {
+              "name": "commentId",
+              "description": "The unique identifier for the comment."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/users/{userId}/saved_videos/{videoId}",
+        "definition": {
+          "entityName": "SavedVideo",
+          "schema": {
+            "$ref": "#/backend/entities/SavedVideo"
+          },
+          "description": "Stores videos saved by a user. The 'userId' parameter identifies the user, and 'videoId' identifies the saved video.",
+          "params": [
+            {
+              "name": "userId",
+              "description": "The unique identifier for the user."
+            },
+            {
+              "name": "videoId",
+              "description": "The unique identifier for the saved video entry, which is the ID of the video itself."
+            }
+          ]
+        }
+      },
+       {
+        "path": "/users/{userId}/likes/{likeId}",
+        "definition": {
+          "entityName": "Like",
+          "schema": { "$ref": "#/backend/entities/Like" },
+          "description": "Stores the videos a user has liked. 'userId' is the user who liked the video, 'likeId' is the ID of the video."
+        }
+      },
+      {
+        "path": "/users/{userId}/followers/{followerId}",
+        "definition": {
+          "entityName": "Follow",
+          "schema": { "$ref": "#/backend/entities/Follow" },
+          "description": "Stores the followers of a user. 'userId' is the user being followed, 'followerId' is the user who is following."
+        }
+      },
+      {
+        "path": "/users/{userId}/following/{followingId}",
+        "definition": {
+          "entityName": "Follow",
+          "schema": { "$ref": "#/backend/entities/Follow" },
+          "description": "Stores the users that a user is following. 'userId' is the user who is following, 'followingId' is the user being followed."
+        }
+      },
+      {
+        "path": "/users/{userId}/fcmTokens/{tokenId}",
+        "definition": {
+          "entityName": "FcmToken",
+          "schema": { "$ref": "#/backend/entities/FcmToken" },
+          "description": "Stores the FCM tokens for a user's devices."
+        }
+      }
+    ],
+    "reasoning": "The Firestore data structure is designed to support ShortWave's video upload and streaming features, including likes, shares, comments, saves, and search. It prioritizes authorization independence and QAPs. User data is stored under `/users/{userId}`. Videos are stored under `/videos/{videoId}`, and a `userId` field is included to indicate ownership. This allows listing videos while maintaining simple rules based solely on document content (QAP). Comments are stored under `/videos/{videoId}/comments/{commentId}`. Saved videos and liked videos are stored in subcollections under `/users/{userId}` for efficient querying. Follow relationships are managed in `/users/{userId}/followers/{followerId}` and `/users/{userId}/following/{followingId}` for efficient querying. FCM tokens are stored in `/users/{userId}/fcmTokens/{tokenId}` to manage push notifications per device. The structure achieves Authorization Independence by storing the `userId` within each video and comment document. This denormalization avoids the need for complex `get()` calls in security rules. QAPs are supported through structural segregation, where user-specific data is stored under `/users/{userId}`, allowing secure list operations limited to the authenticated user for their own data."
+  }
+}
+
+    

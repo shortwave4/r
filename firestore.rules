@@ -1,0 +1,95 @@
+
+/**
+ * @fileoverview Firestore Security Rules for ShortWave application.
+ *
+ * Core Philosophy:
+ * This ruleset enforces a strict user-ownership model for user profiles and saved videos.
+ * Videos and comments are publicly readable, but writes are restricted to authenticated users and
+ * the document owner (as determined by the userId field within the document).
+ *
+ * Data Structure:
+ * - /users/{userId}: Stores user profile information, only accessible by the user themselves.
+ * - /users/{userId}/likes/{videoId}: Stores liked videos for each user, only accessible by the user themselves.
+ * - /videos/{videoId}: Stores video metadata, publicly readable but owner-writable.
+ * - /videos/{videoId}/comments/{commentId}: Stores comments on videos, publicly readable but owner-writable.
+ * - /users/{userId}/saved_videos/{videoId}: Stores saved videos for each user, only accessible by the user themselves.
+ * - /users/{userId}/followers/{followerId}: List of users following {userId}. Read is public, write is restricted.
+ * - /users/{userId}/following/{followingId}: List of users {userId} is following. Read is public for simplicity. Write restricted to owner.
+ * - /users/{userId}/fcmTokens/{tokenId}: Stores FCM tokens for a user. Only owner can write.
+ *
+ * Key Security Decisions:
+ * - User listing is disallowed for privacy.
+ * - Public read access is granted for videos, comments, and follower/following lists.
+ * - Authorization Independence is achieved by storing the userId within each video and comment document,
+ *   avoiding the need for complex `get()` calls in security rules.
+ *
+ * Denormalization for Authorization:
+ * - The `userId` field is included within each video and comment document to avoid `get()` calls to the `users` collection
+ *   to determine ownership.
+ * - Follower/Following subcollections store denormalized user data to allow public reads of lists without exposing private user data.
+ *
+ * Structural Segregation:
+ * - User-specific data (profile, likes, and saved videos) is stored under `/users/{userId}`, while public video data is stored
+ *   under `/videos/{videoId}`. This separation allows for secure list operations limited to the authenticated user
+ *   for their own data.
+ */
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    match /users/{userId} {
+      function isOwner() {
+        return isSignedIn() && request.auth.uid == userId;
+      }
+
+      allow read, write: if isOwner();
+      allow list: if false;
+
+      match /likes/{videoId} {
+        allow read, write: if isOwner();
+      }
+
+      match /followers/{followerId} {
+        allow get, list: if true;
+        allow write: if isSignedIn() && request.auth.uid == followerId;
+      }
+
+      match /following/{followingId} {
+        allow get, list: if true;
+        allow write: if isOwner();
+      }
+
+      match /fcmTokens/{tokenId} {
+        allow read, write: if isOwner();
+      }
+
+       match /saved_videos/{videoId} {
+         allow read, write: if isOwner();
+       }
+    }
+
+    match /videos/{videoId} {
+      function isVideoOwner() {
+        return isSignedIn() && request.auth.uid == resource.data.userId;
+      }
+
+      allow get, list: if true;
+      allow create: if isSignedIn() && request.resource.data.userId == request.auth.uid;
+      allow update, delete: if isVideoOwner();
+
+      match /comments/{commentId} {
+        function isCommentOwner() {
+          return isSignedIn() && request.auth.uid == resource.data.userId;
+        }
+
+        allow get, list: if true;
+        allow create: if isSignedIn() && request.resource.data.userId == request.auth.uid;
+        allow update, delete: if isCommentOwner();
+      }
+    }
+  }
+}

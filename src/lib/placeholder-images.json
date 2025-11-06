@@ -1,0 +1,52 @@
+{
+  "placeholderImages": [
+    {
+      "id": "user-avatar-1",
+      "description": "Avatar of a smiling woman",
+      "imageUrl": "https://images.unsplash.com/photo-1592621385612-4d7129426394?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHx3b21hbiUyMHBvcnRyYWl0fGVufDB8fHx8MTc2MjI0NDMxOHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "woman portrait"
+    },
+    {
+      "id": "user-avatar-2",
+      "description": "Avatar of a man with glasses",
+      "imageUrl": "https://images.unsplash.com/photo-1636377985931-898218afd306?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxtYW4lMjBwb3J0cmFpdHxlbnwwfHx8fDE3NjIyMjQ5MzB8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "man portrait"
+    },
+    {
+      "id": "user-avatar-3",
+      "description": "Avatar of a person in a city",
+      "imageUrl": "https://images.unsplash.com/photo-1543879830-ba01ea532776?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxwZXJzb24lMjBjaXR5fGVufDB8fHx8MTc2MjI0MjY2OXww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "person city"
+    },
+    {
+      "id": "video-poster-1",
+      "description": "A person skateboarding in a skate park",
+      "imageUrl": "https://images.unsplash.com/photo-1623091005168-0fb874e205b4?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxza2F0ZWJvYXJkaW5nJTIwcGFya3xlbnwwfHx8fDE3NjIyMDg1NzJ8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "skateboarding park"
+    },
+    {
+      "id": "video-poster-2",
+      "description": "A chef preparing food in a kitchen",
+      "imageUrl": "https://images.unsplash.com/photo-1600565193348-f74bd3c7ccdf?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxjaGVmJTIwY29va2luZ3xlbnwwfHx8fDE3NjIyNDY3ODV8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "chef cooking"
+    },
+    {
+      "id": "video-poster-3",
+      "description": "A person hiking on a mountain trail",
+      "imageUrl": "https://images.unsplash.com/photo-1599131626502-78420065c050?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8aGlraW5nJTIwbW91bnRhaW58ZW58MHx8fHwxNzYyMTcyNjA3fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "hiking mountain"
+    },
+    {
+      "id": "video-poster-4",
+      "description": "Someone playing a guitar",
+      "imageUrl": "https://images.unsplash.com/photo-1547357812-4a336d835928?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxwbGF5aW5nJTIwZ3VpdGFyfGVufDB8fHx8MTc2MjIzNjIwMXww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "playing guitar"
+    },
+    {
+      "id": "video-poster-5",
+      "description": "A city street at night with neon lights",
+      "imageUrl": "https://images.unsplash.com/photo-1505811210036-052144988918?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxjaXR5JTIwbmlnaHR8ZW58MHx8fHwxNzYyMTg1NTQzfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "city night"
+    }
+  ]
+}
